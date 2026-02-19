@@ -1,0 +1,37 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" type="text/css" href="{% static "admin/css/forms.css" %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+&rsaquo; <a href="{% url 'admin:backup_restore' %}">备份恢复</a>
+&rsaquo; {% translate '创建备份' %}
+</div>
+{% endblock %}
+
+{% block content_title %}
+  <h1>{% translate '创建备份' %}</h1>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <div class="module">
+      <form method="post" action="{% url 'admin:backup' %}">
+        {% csrf_token %}
+        <div class="form-row">
+          <p>{% translate '点击下方按钮创建数据库备份。备份过程中请不要关闭页面。' %}</p>
+          <p>{% translate '备份文件将保存在项目根目录，格式为：{datetime}-{servername}-{extension}' %}</p>
+        </div>
+        <div class="submit-row">
+          <input type="submit" value="{% translate '创建备份' %}" class="default">
+          <a href="{% url 'admin:backup_restore' %}" class="button">{% translate '取消' %}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

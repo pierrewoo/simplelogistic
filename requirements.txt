@@ -1,0 +1,22 @@
+# 物流跟踪系统依赖库
+# 生成日期：2026年2月
+# 注意：django_admin_listfilter_dropdown 与 rangefilter 已在 settings.py 中注释，无需安装
+
+# 基础框架
+Django==4.2.27
+
+# 数据导入导出
+django-import-export==3.3.6
+
+# 数据库备份（可选，当前 settings.py 中已注释）
+# django-dbbackup==24.2
+
+# 开发工具（可选）
+# ipython==8.22.0
+# django-debug-toolbar==4.2.0
+
+# 数据库驱动（SQLite 无需额外驱动）
+# 若使用 PostgreSQL 可取消注释以下行
+# psycopg2-binary==2.9.9
+
+# 注意：以上版本号基于 Python 3.10+ 环境测试，如需在其他 Python 版本运行请适当调整。

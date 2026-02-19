@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}
+
+{% block userlinks %}
+    {{ block.super }}
+    {% if backup_restore_url %}
+    &nbsp;|&nbsp;
+    <a href="{{ backup_restore_url }}">备份恢复</a>
+    {% endif %}
+{% endblock %}

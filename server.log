@@ -1,0 +1,149 @@
+Performing system checks...
+
+System check identified no issues (0 silenced).
+February 18, 2026 - 16:52:30
+Django version 4.2.23, using settings 'logistics_tracking.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:55:30] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:55:30] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:55:30] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771404930445 HTTP/1.1" 200 19319
+[18/Feb/2026 16:55:30] "GET /static/admin/js/calendar.js?_=1771404930444 HTTP/1.1" 200 8466
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:55:36] "GET /admin/logisticapp/ HTTP/1.1" 200 5968
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:55:37] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:55:37] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:55:37] "GET /static/admin/js/calendar.js?_=1771404937854 HTTP/1.1" 200 8466
+[18/Feb/2026 16:55:37] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771404937855 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:56:04] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:56:04] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:56:05] "GET /static/admin/js/calendar.js?_=1771404964981 HTTP/1.1" 200 8466
+[18/Feb/2026 16:56:05] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771404964982 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:56:06] "GET /admin/logisticapp/ HTTP/1.1" 200 5968
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:56:07] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:56:07] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:56:07] "GET /static/admin/js/calendar.js?_=1771404967552 HTTP/1.1" 200 8466
+[18/Feb/2026 16:56:07] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771404967553 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:08] "GET /admin/logisticapp/ HTTP/1.1" 200 5968
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:10] "GET /admin/logisticapp/inquiry/ HTTP/1.1" 200 14995
+[18/Feb/2026 16:57:10] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:10] "GET /static/admin/js/calendar.js?_=1771405030034 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:10] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405030035 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:12] "GET /admin/logisticapp/ HTTP/1.1" 200 5968
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:13] "GET /admin/logisticapp/domestic/ HTTP/1.1" 200 15154
+[18/Feb/2026 16:57:13] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:13] "GET /static/admin/js/calendar.js?_=1771405033845 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:13] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405033846 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:18] "GET /admin/logisticapp/ HTTP/1.1" 200 5968
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:19] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:57:19] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:19] "GET /static/admin/js/calendar.js?_=1771405039066 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:19] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405039067 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:22] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:57:22] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:22] "GET /static/admin/js/calendar.js?_=1771405042269 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:22] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405042270 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:47] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:57:47] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:47] "GET /static/admin/js/calendar.js?_=1771405067675 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:47] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405067676 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:48] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:57:48] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:48] "GET /static/admin/js/calendar.js?_=1771405068247 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:48] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405068248 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:48] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:57:48] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:48] "GET /static/admin/js/calendar.js?_=1771405068416 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:48] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405068417 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:48] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:57:48] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:48] "GET /static/admin/js/calendar.js?_=1771405068594 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:48] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405068595 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:48] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:57:48] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:48] "GET /static/admin/js/calendar.js?_=1771405068720 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:48] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405068721 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:57:48] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:57:48] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:57:48] "GET /static/admin/js/calendar.js?_=1771405068878 HTTP/1.1" 200 8466
+[18/Feb/2026 16:57:48] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405068879 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:59:35] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:59:35] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:59:35] "GET /static/admin/js/calendar.js?_=1771405175378 HTTP/1.1" 200 8466
+[18/Feb/2026 16:59:35] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405175379 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:59:35] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:59:35] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:59:36] "GET /static/admin/js/calendar.js?_=1771405176004 HTTP/1.1" 200 8466
+[18/Feb/2026 16:59:36] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405176005 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:59:36] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:59:36] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:59:36] "GET /static/admin/js/calendar.js?_=1771405176171 HTTP/1.1" 200 8466
+[18/Feb/2026 16:59:36] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405176172 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:59:36] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:59:36] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:59:36] "GET /static/admin/js/calendar.js?_=1771405176350 HTTP/1.1" 200 8466
+[18/Feb/2026 16:59:36] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405176351 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:59:36] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:59:36] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:59:36] "GET /static/admin/js/calendar.js?_=1771405176510 HTTP/1.1" 200 8466
+[18/Feb/2026 16:59:36] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405176511 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:59:36] "GET /admin/logisticapp/export/ HTTP/1.1" 200 20359
+[18/Feb/2026 16:59:36] "GET /admin/jsi18n/ HTTP/1.1" 200 3343
+[18/Feb/2026 16:59:36] "GET /static/admin/js/calendar.js?_=1771405176682 HTTP/1.1" 200 8466
+[18/Feb/2026 16:59:36] "GET /static/admin/js/admin/DateTimeShortcuts.js?_=1771405176683 HTTP/1.1" 200 19319
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:59:38] "GET /admin/logisticapp/ HTTP/1.1" 200 5968
+Backup restore URL: /admin/backup-restore/
+User authenticated: True
+[18/Feb/2026 16:59:39] "GET /admin/ HTTP/1.1" 200 10387

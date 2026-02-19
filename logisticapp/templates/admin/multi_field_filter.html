@@ -1,0 +1,286 @@
+{% load i18n %}
+<h3>{% blocktrans with title as filter_title %}By {{ filter_title }}{% endblocktrans %}</h3>
+<style>
+    .admin-multi-field-filter {
+        margin: 0 0 15px 0;
+        padding: 10px;
+        background: #f8f8f8;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+    .admin-multi-field-filter .field-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+    .admin-multi-field-filter label {
+        flex: 0 0 70px;
+        font-weight: bold;
+        color: #333;
+        margin-right: 6px;
+        text-align: right;
+    }
+    .admin-multi-field-filter input[type="text"],
+    .admin-multi-field-filter input[type="date"],
+    .admin-multi-field-filter input[type="number"] {
+        flex: 1;
+        padding: 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        font-size: 12px;
+        box-sizing: border-box;
+        max-width: 140px;
+    }
+    .admin-multi-field-filter input[type="text"]:focus,
+    .admin-multi-field-filter input[type="date"]:focus,
+    .admin-multi-field-filter input[type="number"]:focus {
+        border-color: #5b80b2;
+        outline: none;
+        box-shadow: 0 0 3px rgba(91, 128, 178, 0.3);
+    }
+    .admin-multi-field-filter .range-group {
+        display: block;
+        max-width: 140px;
+    }
+    .admin-multi-field-filter .range-group input {
+        display: block;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    .admin-multi-field-filter .range-group span {
+        display: none;
+    }
+    .admin-multi-field-filter .button-group {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px solid #e0e0e0;
+    }
+    .admin-multi-field-filter .submit,
+    .admin-multi-field-filter .reset {
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        background: #fff;
+        color: #333;
+        font-size: 13px;
+        cursor: pointer;
+        margin-left: 8px;
+    }
+    .admin-multi-field-filter .submit:hover,
+    .admin-multi-field-filter .reset:hover {
+        background: #f0f0f0;
+        border-color: #999;
+    }
+    .admin-multi-field-filter .submit {
+        background: #79aec8;
+        border-color: #5b80b2;
+        color: #fff;
+    }
+    .admin-multi-field-filter .submit:hover {
+        background: #5b80b2;
+    }
+</style>
+
+<div class="admin-multi-field-filter">
+    <form method="GET" action="" id="{{ spec.parameter_name }}-form">
+        {% for field in spec.fields_config %}
+        <div class="field-group">
+            <label for="{{ spec.parameter_name }}_{{ field.name }}">{{ field.label|default:field.name }}</label>
+            {% if field.type == 'contains' %}
+                <input type="text"
+                       id="{{ spec.parameter_name }}_{{ field.name }}"
+                       name="{{ field.name }}__icontains"
+                       value="">
+            {% elif field.type == 'range' %}
+                <div class="range-group">
+                    <input type="date"
+                           id="{{ spec.parameter_name }}_{{ field.name }}_from"
+                           name="{{ field.name }}__gte"
+                           value="">
+                    <span>至</span>
+                    <input type="date"
+                           id="{{ spec.parameter_name }}_{{ field.name }}_to"
+                           name="{{ field.name }}__lte"
+                           value="">
+                </div>
+            {% elif field.type == 'number_range' %}
+                <div class="range-group">
+                    <input type="number"
+                           step="any"
+                           id="{{ spec.parameter_name }}_{{ field.name }}_from"
+                           name="{{ field.name }}__gte"
+                           placeholder="最小值"
+                           value="">
+                    <span>至</span>
+                    <input type="number"
+                           step="any"
+                           id="{{ spec.parameter_name }}_{{ field.name }}_to"
+                           name="{{ field.name }}__lte"
+                           placeholder="最大值"
+                           value="">
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <div class="button-group">
+            <input type="submit" class="submit" value="搜索">
+            <button type="button" class="reset" id="{{ spec.parameter_name }}-reset">重置</button>
+        </div>
+    </form>
+</div>
+
+<script>
+(function() {
+    var form = document.getElementById('{{ spec.parameter_name }}-form');
+    if (!form) return;
+    
+    // 获取当前查询字符串，移除 e 参数以及当前过滤器的参数前缀
+    var currentSearch = window.location.search.substring(1);
+    var params = new URLSearchParams(currentSearch);
+    
+    // 收集所有字段名（包括可能的查询后缀）
+    var fieldNames = [];
+    {% for field in spec.fields_config %}
+        fieldNames.push('{{ field.name }}');
+    {% endfor %}
+    
+    // 删除以字段名开头的参数（包括后缀）
+    for (var key of params.keys()) {
+        var shouldDelete = false;
+        if (key === 'e') {
+            shouldDelete = true;
+        } else {
+            for (var i = 0; i < fieldNames.length; i++) {
+                if (key.startsWith(fieldNames[i])) {
+                    shouldDelete = true;
+                    break;
+                }
+            }
+        }
+        if (shouldDelete) {
+            params.delete(key);
+        }
+    }
+    
+    var baseQueryString = params.toString();
+    
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        var formData = new FormData(form);
+        // 移除值为空的字段
+        var filteredData = {};
+        for (var pair of formData.entries()) {
+            var key = pair[0];
+            var value = pair[1];
+            if (value.trim() !== '') {
+                filteredData[key] = value;
+            }
+        }
+        
+        // 构建新的查询参数
+        var newParams = new URLSearchParams(filteredData);
+        
+        // 合并参数
+        var finalParams = new URLSearchParams(baseQueryString);
+        for (var pair of newParams.entries()) {
+            finalParams.set(pair[0], pair[1]);
+        }
+        
+        var finalQuery = finalParams.toString();
+        var finalUrl = window.location.pathname + (finalQuery ? '?' + finalQuery : '');
+        
+        window.location.href = finalUrl;
+    });
+    
+    // 重置按钮：清除当前过滤器的所有参数
+    var resetBtn = document.getElementById('{{ spec.parameter_name }}-reset');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+            var currentSearch = window.location.search.substring(1);
+            var params = new URLSearchParams(currentSearch);
+            var fieldNames = [];
+            {% for field in spec.fields_config %}
+                fieldNames.push('{{ field.name }}');
+            {% endfor %}
+            for (var key of params.keys()) {
+                var shouldDelete = false;
+                for (var i = 0; i < fieldNames.length; i++) {
+                    if (key.startsWith(fieldNames[i])) {
+                        shouldDelete = true;
+                        break;
+                    }
+                }
+                if (shouldDelete) {
+                    params.delete(key);
+                }
+            }
+            // 同时删除 e 参数
+            if (params.has('e')) {
+                params.delete('e');
+            }
+            var newQuery = params.toString();
+            var newUrl = window.location.pathname + (newQuery ? '?' + newQuery : '');
+            window.location.href = newUrl;
+        });
+    }
+})();
+
+// 全局过滤器侧边栏显示/隐藏
+(function() {
+    // 确保只在 change list 页面执行
+    if (!document.getElementById('changelist-filter')) return;
+
+    // 避免重复添加按钮
+    if (document.querySelector('.filter-toggle-global')) return;
+
+    // 创建切换按钮
+    var toggleBtn = document.createElement('button');
+    toggleBtn.className = 'filter-toggle-global';
+    toggleBtn.innerHTML = '显示过滤器 ▶';
+    toggleBtn.style.position = 'fixed';
+    toggleBtn.style.right = '10px';
+    toggleBtn.style.top = '60px';
+    toggleBtn.style.zIndex = 1000;
+    toggleBtn.style.padding = '5px 10px';
+    toggleBtn.style.background = '#79aec8';
+    toggleBtn.style.color = '#fff';
+    toggleBtn.style.border = 'none';
+    toggleBtn.style.borderRadius = '3px';
+    toggleBtn.style.cursor = 'pointer';
+    toggleBtn.style.fontSize = '13px';
+
+    // 插入到页面
+    document.body.appendChild(toggleBtn);
+
+    var filterPanel = document.getElementById('changelist-filter');
+    var isVisible = localStorage.getItem('filterVisible') === 'true';
+
+    // 根据 localStorage 恢复状态
+    if (isVisible) {
+        // 确保侧边栏显示
+        filterPanel.style.display = 'block';
+        toggleBtn.innerHTML = '隐藏过滤器 ▼';
+    } else {
+        // 隐藏侧边栏
+        filterPanel.style.display = 'none';
+    }
+
+    toggleBtn.addEventListener('click', function() {
+        if (filterPanel.style.display === 'none') {
+            // 当前隐藏，显示侧边栏
+            filterPanel.style.display = 'block';
+            toggleBtn.innerHTML = '隐藏过滤器 ▼';
+            localStorage.setItem('filterVisible', 'true');
+        } else {
+            // 当前显示，隐藏侧边栏
+            filterPanel.style.display = 'none';
+            toggleBtn.innerHTML = '显示过滤器 ▶';
+            localStorage.setItem('filterVisible', 'false');
+        }
+    });
+})();
+</script>

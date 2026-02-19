@@ -1,0 +1,30 @@
+{% load i18n %}
+<h3>{% blocktrans with title as filter_title %}By {{ filter_title }}{% endblocktrans %}</h3>
+<style>
+    .admin-input-filter {
+        margin: 0 0 10px 0;
+        padding: 0;
+    }
+    .admin-input-filter input[type="text"] {
+        width: 75%;
+        margin: 5px 0 5px 5%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .admin-input-filter .submit {
+        margin-left: 5%;
+        margin-top: 5px;
+    }
+</style>
+<div class="admin-input-filter">
+    <form method="get" action="">
+        <input type="text" name="{{ spec.parameter_name }}" value="{{ spec.value|default_if_none:'' }}" placeholder="输入关键字模糊搜索..."/>
+        <input type="submit" class="submit" value="搜索">
+        {% for key, value in spec.used_parameters.items %}
+            {% if key != spec.parameter_name %}
+                <input type="hidden" name="{{ key }}" value="{{ value }}">
+            {% endif %}
+        {% endfor %}
+    </form>
+</div>

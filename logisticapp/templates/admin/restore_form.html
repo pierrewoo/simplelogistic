@@ -1,0 +1,47 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" type="text/css" href="{% static "admin/css/forms.css" %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+&rsaquo; <a href="{% url 'admin:backup_restore' %}">备份恢复</a>
+&rsaquo; {% translate '恢复备份' %}
+</div>
+{% endblock %}
+
+{% block content_title %}
+  <h1>{% translate '恢复备份' %}</h1>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <div class="module">
+      <form method="post" action="{% url 'admin:restore' %}">
+        {% csrf_token %}
+        <div class="form-row">
+          <p>{% translate '请选择要恢复的备份文件。恢复操作将覆盖当前数据库，建议在恢复前创建当前数据的备份。' %}</p>
+          <p style="color: red;">{% translate '警告：恢复操作会覆盖当前数据库，请谨慎操作！' %}</p>
+        </div>
+        <div class="form-row">
+          <label for="id_backup_file">{% translate '选择备份文件：' %}</label>
+          <select name="backup_file" id="id_backup_file" class="vTextField">
+            {% for backup in backup_files %}
+              <option value="{{ backup.name }}">{{ backup.name }} ({{ backup.size }})</option>
+            {% empty %}
+              <option value="">{% translate '无备份文件' %}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="submit-row">
+          <input type="submit" value="{% translate '恢复备份' %}" class="default" {% if not backup_files %}disabled{% endif %}>
+          <a href="{% url 'admin:backup_restore' %}" class="button">{% translate '取消' %}</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

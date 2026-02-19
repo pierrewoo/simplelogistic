@@ -1,0 +1,55 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls static admin_list %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" type="text/css" href="{% static "admin/css/changelists.css" %}">
+  {% if cl.formset %}
+    <link rel="stylesheet" type="text/css" href="{% static "admin/css/forms.css" %}">
+  {% endif %}
+  {% if cl.formset or action_form %}
+    <script src="{% url 'admin:jsi18n' %}"></script>
+  {% endif %}
+  {{ media.css }}
+  {% if not actions_on_top and not actions_on_bottom %}
+    <style>{% block style %}{% endblock %}</style>
+  {% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  {{ media.js }}
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} backup-restore change-list{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+<a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+&rsaquo; {% translate '备份恢复' %}
+</div>
+{% endblock %}
+
+{% block content_title %}
+  <h1>{% translate '备份恢复管理' %}</h1>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <div class="module" id="changelist">
+      <div class="changelist-form-container">
+        <div class="results">
+          <div style="padding: 20px; background-color: #f8f9fa; border-radius: 4px; margin-bottom: 20px;">
+            <h3>{% translate '备份恢复操作' %}</h3>
+            <p>{% translate '使用以下功能管理数据库备份和恢复操作。' %}</p>
+            <div style="margin-top: 20px;">
+              <a href="{% url 'admin:backup' %}" class="button">{% translate '创建备份' %}</a>
+              <a href="{% url 'admin:restore' %}" class="button" style="margin-left: 10px;">{% translate '恢复备份' %}</a>
+              <a href="{% url 'admin:list_backups' %}" class="button" style="margin-left: 10px;">{% translate '查看备份文件' %}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

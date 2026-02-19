@@ -1,0 +1,21 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+  {% if backup_links %}
+    <div class="app-django_backup_utils module">
+      <table>
+        <caption>
+          <a href="{% url 'admin:backup_restore' %}" class="section" title="备份恢复功能">备份恢复功能</a>
+        </caption>
+        {% for link in backup_links %}
+          <tr class="model-backup">
+            <th scope="row"><a href="{{ link.url }}">{{ link.name }}</a></th>
+            <td>{{ link.description }}</td>
+            <td></td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
